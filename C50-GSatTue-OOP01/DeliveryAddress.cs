@@ -16,7 +16,7 @@ namespace C50_GSatTue_OOP01
         }
         public string GetFullAddress()
         {
-            return City + " " + Street + " " + BuildingNumber;
+            return $" City: {City}\n Street: {Street}\n BuildingNumber {BuildingNumber}\n";
         }
 
     }

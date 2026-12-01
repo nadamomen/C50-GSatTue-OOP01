@@ -20,6 +20,14 @@ namespace C50_GSatTue_OOP01
             return true;
 
         }
+        public string getthetrackcode(int i)
+        {
+            return shipments[i]._TrackingCode;
+        }
+        public void print(int i)
+        {
+            shipments[i].PrintShipment();
+        }
 
 
     }

@@ -84,18 +84,18 @@ namespace C50_GSatTue_OOP01
         // Q2
         public Shipment(string trackingCode)
         {
-            TrackingCode = trackingCode;
-            Description = "Unknown";
-            Weight = 1;
-            DeliveryFee = 50;
+            _TrackingCode =  trackingCode;
+            _Description = "Unknown";
+            _Weight = 1;
+            _DeliveryFee = 50;
             Destination = new DeliveryAddress();
         }
         public Shipment(string trackingCode ,string description , double weight , decimal deliveryFee , DeliveryAddress destination)
         {
-            TrackingCode = trackingCode;
-            Description = description;
-            Weight = weight;
-            DeliveryFee = deliveryFee;
+            _TrackingCode = trackingCode;
+            _Description = description;
+            _Weight = weight;
+            _DeliveryFee = deliveryFee;
             Destination = destination;
         }
         //Q3
@@ -105,7 +105,7 @@ namespace C50_GSatTue_OOP01
         }
         public void PrintShipment()
         {
-            Console.WriteLine(TrackingCode + " "+Description +" "+Weight+" "+DeliveryFee+" "+Destination+" "+ EstimatedCost);
+            Console.WriteLine($" TrackingCode: {TrackingCode}\n Description : {Description} \n Weight: {Weight} \n DeliveryFee: {DeliveryFee} \n Destination: {Destination.GetFullAddress()} \n EstimatedCost: {EstimatedCost}");
         }
     }
 
