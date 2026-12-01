@@ -33,13 +33,13 @@
             #endregion
 
             // Q6
-         
-            DeliveryCenter deliveryCenter = new DeliveryCenter() ;
-            for(int i = 0; i < 3; i++)
+
+            DeliveryCenter deliveryCenter = new DeliveryCenter();
+            for (int i = 0; i < 3; i++)
             {
-                Shipment shipment = new Shipment("SHI"+(i+1));
-                Console.WriteLine($"Enter Shipment {i+1} Data:\n");
-                
+                Shipment shipment = new Shipment("SHI" + (i + 1));
+                Console.WriteLine($"Enter Shipment {i + 1} Data:\n");
+
                 String Description;
                 while (true)
                 {
@@ -53,7 +53,7 @@
                 while (true)
                 {
                     Console.Write("Weight: ");
-                    bool b = double.TryParse(Console.ReadLine(),out Weight);
+                    bool b = double.TryParse(Console.ReadLine(), out Weight);
                     if (!b) continue;
                     break;
                 }
@@ -98,10 +98,10 @@
                 }
                 deliveryaddress.BuildingNumber = Buildingno;
                 shipment.Destination = deliveryaddress;
-                
-               bool g =  deliveryCenter.AddShipment(shipment);
-               if(g) Console.WriteLine("shipment added successfuly ");
-               else Console.WriteLine("the delivery center is full");
+
+                bool g = deliveryCenter.AddShipment(shipment);
+                if (g) Console.WriteLine("shipment added successfuly ");
+                else Console.WriteLine("the delivery center is full");
 
             }
 
@@ -115,7 +115,7 @@
             }
             //g
             bool found = false;
-            for(int i = 0; i < 3; i++)
+            for (int i = 0; i < 3; i++)
             {
                 if (deliveryCenter.getthetrackcode(i) == trackingcode)
                 {
@@ -124,14 +124,15 @@
                     found = true;
                 }
             }
-            if(!found) Console.WriteLine("not found");
-
+            if (!found) Console.WriteLine("not found");
             //h
             DeliveryAddress original = new DeliveryAddress();
             DeliveryAddress copy = original;
             original.BuildingNumber = 2;
+            original.City = "cairo";
+            original.Street = "tahreer";
             // copy by value change in the copy doesn't affect the original
-            Console.WriteLine("original " + original.BuildingNumber + " copy: " + copy.BuildingNumber);
+            Console.WriteLine("original " + original.GetFullAddress()+"\n" + " copy: " + copy.GetFullAddress());
 
         }
     }
